@@ -16,3 +16,7 @@ func _process(delta: float) -> void:
 		animated_sprite_2d.flip_h = false
 
 	position.x += direction * X_PER_DELTA * delta
+
+
+func _on_heaven_body_entered(body: Node2D) -> void:
+	pass # Replace with function body.
