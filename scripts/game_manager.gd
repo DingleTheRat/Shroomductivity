@@ -1,12 +1,16 @@
 extends Node
 
-@onready var platform: AnimatableBody2D = %HeavenPlatform
+@onready var platform_animation_player: AnimationPlayer = %HeavenPlatform/AnimationPlayer
+@onready var coins: Node = %Coins
 
-const MAX_SCORE = 12
+var score: int = 0
+var total_coins: int
 
-var score = 0
+func _ready() -> void:
+	total_coins = coins.get_child_count()
 
 func add_point():
 	score += 1
-	if score == MAX_SCORE:
-		platform.get_node("AnimationPlayer").play("move")
+
+	if score == total_coins:
+		platform_animation_player.play("move")
